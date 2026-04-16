@@ -1,0 +1,24 @@
+[
+  {
+    "id": "u_mo0kqmuw_9f90e8f3",
+    "fullName": "Lakshya Kumar",
+    "mobile": "9876543210",
+    "email": "lakshya@test.com",
+    "password": "ec43a2d95a57beb56fe3e26f3332ae707d083a4178068aeea1eed2738a995771",
+    "salt": "9746b6ed7e45a0f8bd5b52156c51020d",
+    "state": "rajasthan",
+    "occupation": "student",
+    "createdAt": "2026-04-15T21:40:21.176Z"
+  },
+  {
+    "id": "u_mo0m25rf_001dfb06",
+    "fullName": "Lakshya Agarwal",
+    "mobile": "8209326052",
+    "email": "agarwallakshya566@gmail.com",
+    "password": "3e10500b0765c81a0625a66128ffd3f00953b2394b771ebc8493e45265dc262d",
+    "salt": "aed2fa802428170a2102e886a4d0bc5a",
+    "state": "rajasthan",
+    "occupation": "business",
+    "createdAt": "2026-04-15T22:17:18.507Z"
+  }
+]

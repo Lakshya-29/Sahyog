@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply for Scheme – Sahyog</title>
+  <meta name="description" content="Apply for a government welfare scheme through Sahyog's citizen portal."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+  <link rel="stylesheet" href="beneficiary.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Apply Now</span>
+      <h1>Scheme Application Form</h1>
+      <p>Complete the form below to submit your application</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+      <!-- Loading -->
+      <div class="loading-state" id="page-loading"><div class="loading-spinner"></div><p>Loading scheme details...</p></div>
+
+      <!-- Eligibility Gate -->
+      <div id="eligibility-gate" style="display:none"></div>
+
+      <!-- Apply Form -->
+      <div id="apply-container" style="display:none">
+        <!-- Scheme Banner -->
+        <div class="apply-scheme-banner" id="scheme-banner"></div>
+
+        <!-- Readiness Card -->
+        <div class="readiness-card" id="readiness-card"></div>
+
+        <!-- Application Form -->
+        <div class="apply-form-card">
+          <form id="apply-form" novalidate>
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--primary);margin-bottom:var(--space-lg);display:flex;align-items:center;gap:0.5rem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Applicant Information
+            </div>
+
+            <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg) var(--space-xl)">
+              <div class="form-group"><label for="apply-name">Full Name <span class="req">*</span></label><input type="text" id="apply-name" required placeholder="Enter full name"/><span class="form-error" id="error-name"></span></div>
+              <div class="form-group"><label for="apply-mobile">Mobile Number <span class="req">*</span></label><input type="tel" id="apply-mobile" required placeholder="10-digit mobile" maxlength="10"/><span class="form-error" id="error-mobile"></span></div>
+              <div class="form-group"><label for="apply-email">Email <span class="req">*</span></label><input type="email" id="apply-email" required placeholder="you@example.com"/><span class="form-error" id="error-email"></span></div>
+              <div class="form-group"><label for="apply-category">Category <span class="req">*</span></label><select id="apply-category" required><option value="">Select</option><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option></select><span class="form-error" id="error-category"></span></div>
+              <div class="form-group" style="grid-column:1/-1"><label for="apply-address">Address <span class="req">*</span></label><textarea id="apply-address" required rows="2" placeholder="Enter full address" style="width:100%;padding:0.65rem 0.9rem;border:2px solid var(--border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:0.9rem;resize:vertical;outline:none"></textarea><span class="form-error" id="error-address"></span></div>
+              <div class="form-group"><label for="apply-state">State <span class="req">*</span></label><select id="apply-state" required><option value="">Select</option></select><span class="form-error" id="error-state"></span></div>
+              <div class="form-group"><label for="apply-bank">Bank Account (Optional)</label><input type="text" id="apply-bank" placeholder="Account number (demo)" /></div>
+            </div>
+
+            <!-- Attached Documents -->
+            <div style="margin-top:var(--space-xl);padding-top:var(--space-xl);border-top:1px solid var(--border-light)">
+              <div style="font-family:var(--font-display);font-weight:700;color:var(--primary);margin-bottom:var(--space-md);display:flex;align-items:center;gap:0.5rem">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                Attached Documents
+              </div>
+              <div class="smart-checklist" id="apply-doc-checklist"></div>
+            </div>
+
+            <!-- Declaration -->
+            <div class="declaration-box">
+              <input type="checkbox" id="apply-declaration"/>
+              <label for="apply-declaration">
+                I hereby declare that the information provided in this application is true, complete, and correct to the best of my knowledge. I understand that furnishing false information may result in rejection of my application and possible legal action.
+              </label>
+            </div>
+
+            <!-- Actions -->
+            <div style="display:flex;justify-content:flex-end;gap:var(--space-md);padding-top:var(--space-md)">
+              <a href="javascript:history.back()" class="btn btn-outline">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-lg" id="submit-apply-btn" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9z"/></svg>
+                Submit Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let currentScheme = null;
+    let readinessData = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireAuth()) return;
+
+      // Populate states
+      const stateEl = document.getElementById("apply-state");
+      STATES.forEach(s => { const o = document.createElement("option"); o.value = s.toLowerCase().replace(/\s+/g,"-"); o.textContent = s; stateEl.appendChild(o); });
+
+      // Get scheme ID from URL
+      const params = new URLSearchParams(window.location.search);
+      const schemeId = params.get("scheme");
+
+      if (!schemeId) {
+        showGate("No scheme selected", "Please go back and select a scheme to apply for.", "schemes.html", "Browse Schemes");
+        return;
+      }
+
+      // Load scheme
+      await loadSchemes();
+      currentScheme = await fetchSchemeById(schemeId);
+
+      if (!currentScheme) {
+        showGate("Scheme Not Found", "The requested scheme could not be found.", "schemes.html", "Browse Schemes");
+        return;
+      }
+
+      document.title = `Apply – ${currentScheme.name} | Sahyog`;
+
+      // Render scheme banner
+      document.getElementById("scheme-banner").innerHTML = `
+        <div class="scheme-apply-icon">${currentScheme.icon}</div>
+        <div><h3>${currentScheme.name}</h3><p>${currentScheme.shortDesc}</p></div>`;
+
+      // Check document readiness
+      await checkDocReadiness();
+
+      // Prefill from session
+      const session = getSession();
+      if (session && !session.isGuest) {
+        document.getElementById("apply-name").value = session.fullName || "";
+        document.getElementById("apply-email").value = session.email || "";
+        if (session.mobile) document.getElementById("apply-mobile").value = session.mobile;
+        if (session.state) document.getElementById("apply-state").value = session.state;
+      }
+
+      // Declaration checkbox enables submit
+      document.getElementById("apply-declaration").addEventListener("change", (e) => {
+        document.getElementById("submit-apply-btn").disabled = !e.target.checked;
+      });
+
+      // Form submit
+      document.getElementById("apply-form").addEventListener("submit", handleSubmit);
+
+      // Show form
+      document.getElementById("page-loading").style.display = "none";
+      document.getElementById("apply-container").style.display = "block";
+    });
+
+    async function checkDocReadiness() {
+      const token = getToken();
+      let userDocTypes = [];
+
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/documents/check`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ schemeId: currentScheme.id })
+          });
+          const data = await res.json();
+          if (data.success) {
+            readinessData = data;
+            renderReadiness(data);
+            renderDocChecklist2(data.checklist);
+            return;
+          }
+        } catch (err) { /* fall through */ }
+      }
+
+      // Fallback: localStorage
+      const localDocs = JSON.parse(localStorage.getItem("sahyog_docs") || "[]");
+      userDocTypes = localDocs.map(d => d.documentType);
+      const required = currentScheme.requiredDocuments || [];
+      const checklist = required.map(docName => ({
+        document: docName,
+        uploaded: userDocTypes.includes(docName)
+      }));
+      const uploaded = checklist.filter(c => c.uploaded).length;
+      const total = checklist.length;
+      const pct = total > 0 ? Math.round((uploaded / total) * 100) : 100;
+
+      readinessData = { readinessPercent: pct, uploaded, total, ready: uploaded === total, checklist,
+        message: uploaded === total ? "All documents are available. You are ready to apply!" : `${total - uploaded} required document(s) still missing.` };
+      renderReadiness(readinessData);
+      renderDocChecklist2(checklist);
+    }
+
+    function renderReadiness(data) {
+      const level = data.readinessPercent === 100 ? "ready" : data.readinessPercent >= 50 ? "partial" : "low";
+      document.getElementById("readiness-card").innerHTML = `
+        <div class="readiness-header">
+          <h3>📋 Document Readiness</h3>
+          <span class="readiness-percent ${level}">${data.readinessPercent}%</span>
+        </div>
+        <div class="readiness-bar"><div class="readiness-bar-fill ${level}" style="width:${data.readinessPercent}%"></div></div>
+        <div class="readiness-message ${level}">
+          <span>${level === 'ready' ? '✅' : level === 'partial' ? '⚠️' : '❌'}</span>
+          <span>${data.message}</span>
+          ${!data.ready ? `<a href="documents.html" style="margin-left:auto;color:inherit;font-weight:700;text-decoration:underline">Upload Documents →</a>` : ''}
+        </div>`;
+    }
+
+    function renderDocChecklist2(checklist) {
+      const container = document.getElementById("apply-doc-checklist");
+      container.innerHTML = checklist.map(c => `
+        <div class="smart-check-item ${c.uploaded ? 'available' : 'missing'}">
+          <div class="smart-check-icon ${c.uploaded ? 'available' : 'missing'}">${c.uploaded ? '✓' : '✗'}</div>
+          <span class="smart-check-label">${c.document}</span>
+          <span class="smart-check-status ${c.uploaded ? 'available' : 'missing'}">${c.uploaded ? 'Available' : 'Missing'}</span>
+        </div>
+      `).join("");
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      clearFormErrors(e.target);
+
+      const formData = {
+        schemeId: currentScheme.id,
+        fullName: document.getElementById("apply-name").value.trim(),
+        mobile: document.getElementById("apply-mobile").value.trim(),
+        email: document.getElementById("apply-email").value.trim(),
+        address: document.getElementById("apply-address").value.trim(),
+        state: document.getElementById("apply-state").value,
+        category: document.getElementById("apply-category").value,
+        bankAccount: document.getElementById("apply-bank").value.trim(),
+        declaration: document.getElementById("apply-declaration").checked
+      };
+
+      // Validate
+      if (!formData.fullName) { showFieldError("apply-name", "Required"); return; }
+      if (!formData.mobile || !/^[6-9]\d{9}$/.test(formData.mobile)) { showFieldError("apply-mobile", "Valid 10-digit mobile"); return; }
+      if (!formData.email) { showFieldError("apply-email", "Required"); return; }
+      if (!formData.address) { showFieldError("apply-address", "Required"); return; }
+      if (!formData.state) { showFieldError("apply-state", "Required"); return; }
+      if (!formData.category) { showFieldError("apply-category", "Required"); return; }
+      if (!formData.declaration) { showToast("Please accept the declaration", "error"); return; }
+
+      const btn = document.getElementById("submit-apply-btn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const token = getToken();
+
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/applications`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify(formData)
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(data.message, "success");
+            setTimeout(() => window.location.href = "applications.html", 1500);
+            return;
+          } else {
+            showToast(data.message, "error");
+            btn.disabled = false;
+            btn.textContent = "Submit Application";
+            return;
+          }
+        } catch (err) { /* fall through */ }
+      }
+
+      // Fallback: localStorage
+      const apps = JSON.parse(localStorage.getItem("sahyog_apps") || "[]");
+      const newApp = {
+        id: "APP-" + Date.now().toString(36).toUpperCase(),
+        schemeId: currentScheme.id,
+        schemeName: currentScheme.name,
+        schemeIcon: currentScheme.icon,
+        schemeCategory: currentScheme.category,
+        applicant: formData,
+        readinessScore: readinessData ? readinessData.readinessPercent : 0,
+        status: (readinessData && !readinessData.ready) ? "documents_pending" : "submitted",
+        submittedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      apps.push(newApp);
+      localStorage.setItem("sahyog_apps", JSON.stringify(apps));
+      showToast("Application submitted!", "success");
+      setTimeout(() => window.location.href = "applications.html", 1200);
+    }
+
+    function showGate(title, msg, link, linkText) {
+      document.getElementById("page-loading").style.display = "none";
+      document.getElementById("eligibility-gate").style.display = "block";
+      document.getElementById("eligibility-gate").innerHTML = `
+        <div class="empty-state" style="max-width:500px;margin:0 auto">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <h3>${title}</h3>
+          <p>${msg}</p>
+          <a href="${link}" class="btn btn-primary">${linkText}</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

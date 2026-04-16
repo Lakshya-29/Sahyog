@@ -1,0 +1,26 @@
+[
+  {
+    "id": "doc_mo0mn0qi_70e23d",
+    "userId": "u_mo0kqmuw_9f90e8f3",
+    "documentType": "Aadhaar Card",
+    "fileName": "aadhaar_card.pdf",
+    "uploadedAt": "2026-04-15T22:33:31.770Z",
+    "status": "uploaded"
+  },
+  {
+    "id": "doc_mo0mnrkx_acd588",
+    "userId": "u_mo0kqmuw_9f90e8f3",
+    "documentType": "Income Certificate",
+    "fileName": "income_certificate.pdf",
+    "uploadedAt": "2026-04-15T22:34:06.562Z",
+    "status": "uploaded"
+  },
+  {
+    "id": "doc_mo0mo0li_3b4187",
+    "userId": "u_mo0kqmuw_9f90e8f3",
+    "documentType": "Bank Passbook",
+    "fileName": "bank_passbook.pdf",
+    "uploadedAt": "2026-04-15T22:34:18.246Z",
+    "status": "uploaded"
+  }
+]

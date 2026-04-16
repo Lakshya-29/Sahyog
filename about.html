@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About – Sahyog</title>
+  <meta name="description" content="Learn about Sahyog's mission to make government welfare schemes accessible to every Indian citizen."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">About Us</span>
+      <h1>About Sahyog</h1>
+      <p>Empowering citizens through intelligent access to government schemes</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+      <!-- Mission Block -->
+      <div class="mission-block">
+        <h2>🎯 Our Mission</h2>
+        <p>Sahyog envisions a future where no eligible citizen misses out on a government welfare scheme due to lack of awareness. We bridge the information gap between the government and citizens using intelligent, data-driven technology — making scheme discovery simple, personalized, and accessible to everyone.</p>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="section-header" style="margin-bottom:var(--space-2xl)">
+        <h2>What Makes Sahyog Different</h2>
+        <p>Built with simplicity, intelligence, and citizens first</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="card-icon" style="background:#eef2ff;color:#4f46e5">🧠</div>
+          <h3>Intelligent Matching</h3>
+          <p>Our scoring engine evaluates your profile against every scheme using a weighted algorithm across 6 key criteria — income, age, gender, category, occupation, and residence — to deliver personalized recommendations ranked by relevance.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#ecfdf5;color:#059669">🔍</div>
+          <h3>Smart Fuzzy Search</h3>
+          <p>Can't remember the exact name? No problem. Our custom search engine uses Levenshtein distance for typo tolerance, along with keyword aliases and abbreviation matching. Search "ghar" and find PMAY instantly.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#fff7ed;color:#ea580c">📑</div>
+          <h3>Document Readiness</h3>
+          <p>Every scheme detail page includes an interactive document checklist. Track which documents you have and which you need, with a real-time readiness percentage so you know exactly where you stand.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#fdf2f8;color:#db2777">👤</div>
+          <h3>Life-Stage Profiling</h3>
+          <p>Sahyog automatically classifies you into a life-stage group — Student, Farmer, Woman, Senior, Professional — and tailors recommendations to your specific needs and circumstances.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#fefce8;color:#ca8a04">📊</div>
+          <h3>Side-by-Side Compare</h3>
+          <p>Can't decide between two schemes? Our comparison tool lets you compare up to 3 schemes across 11 criteria — from benefits and eligibility to documents and target groups — in one clear table.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#f0fdf4;color:#16a34a">📱</div>
+          <h3>Fully Responsive</h3>
+          <p>Sahyog works beautifully on every device — mobile, tablet, or desktop. It's built with HTML, CSS, and Vanilla JavaScript only. No frameworks, no dependencies, no server needed. Just open and use.</p>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div style="margin-top:var(--space-3xl)">
+        <div class="section-header"><h2>Technology Stack</h2><p>Pure frontend, zero dependencies</p></div>
+        <div class="about-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+          <div class="about-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">🌐</div>
+            <h3>HTML5</h3><p>Semantic structure</p>
+          </div>
+          <div class="about-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">🎨</div>
+            <h3>CSS3</h3><p>Custom design system</p>
+          </div>
+          <div class="about-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">⚡</div>
+            <h3>JavaScript</h3><p>Vanilla JS logic</p>
+          </div>
+          <div class="about-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">💾</div>
+            <h3>localStorage</h3><p>Client-side storage</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div style="margin-top:var(--space-3xl);padding:var(--space-xl);background:var(--bg-secondary);border-radius:var(--radius-xl);border:1px solid var(--border-light)">
+        <h3 style="color:var(--error);margin-bottom:var(--space-sm)">⚠️ Educational Disclaimer</h3>
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7">Sahyog is a <strong>prototype application</strong> built for educational and portfolio purposes. It demonstrates frontend development skills and is not an official government portal. The scheme data used is for demonstration purposes only. For accurate, up-to-date information about government schemes, please visit the respective official government websites and portals.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

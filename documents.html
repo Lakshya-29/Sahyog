@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Documents – Sahyog</title>
+  <meta name="description" content="Upload and manage your personal documents for government scheme applications."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="beneficiary.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Document Vault</span>
+      <h1>My Documents</h1>
+      <p>Upload and manage your personal documents to streamline scheme applications</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+
+      <!-- Upload Panel -->
+      <div class="upload-panel" id="upload-panel">
+        <div class="upload-panel-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Upload a Document</h3>
+        <p>Select a document type, choose your file, and upload securely.</p>
+        <div class="upload-row">
+          <select id="upload-doc-type">
+            <option value="">Choose document type...</option>
+          </select>
+          <!-- Hidden native file input -->
+          <input type="file" id="upload-file-input" style="display:none" accept=".pdf,.jpg,.jpeg,.png"/>
+          <!-- Step 2: Choose File button opens the native picker -->
+          <button class="btn btn-outline" id="choose-file-btn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            Choose File
+          </button>
+          <!-- Step 3: Upload button (enabled only when type + file are both set) -->
+          <button class="btn btn-primary" id="upload-btn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Document
+          </button>
+        </div>
+        <!-- Selected file indicator -->
+        <div id="file-selected-info" style="margin-top:var(--space-md);display:none">
+          <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.45rem 1rem;background:var(--primary-50);border:1px solid var(--primary-100);border-radius:var(--radius-full);font-size:0.85rem;color:var(--primary)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            <span id="file-selected-name">No file selected</span>
+            <button id="file-clear-btn" style="background:none;border:none;cursor:pointer;color:var(--error);font-size:1.1rem;line-height:1;padding:0 0.2rem" title="Remove file">&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Counters -->
+      <div class="doc-counter" id="doc-counter">
+        <div class="doc-counter-item total"><span>📋</span> Total: <span class="count" id="counter-total">0</span></div>
+        <div class="doc-counter-item uploaded"><span>✅</span> Uploaded: <span class="count" id="counter-uploaded">0</span></div>
+        <div class="doc-counter-item missing"><span>❌</span> Not Uploaded: <span class="count" id="counter-missing">0</span></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="scheme-filters" id="doc-filters" style="margin-bottom:var(--space-xl)">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="uploaded">✅ Uploaded</button>
+        <button class="filter-btn" data-filter="missing">❌ Missing</button>
+      </div>
+
+      <!-- Document Cards Grid -->
+      <div class="docs-grid" id="docs-grid">
+        <div class="loading-state"><div class="loading-spinner"></div><p>Loading your documents...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    /* ============================================================
+       Sahyog – Documents Page Logic
+       Full upload flow: type → file picker → upload with validation
+       ============================================================ */
+
+    const DOCUMENT_TYPES = [
+      "Aadhaar Card","PAN Card","Income Certificate","Caste Certificate",
+      "Residence Proof","Bank Passbook","Passport Photo","Disability Certificate",
+      "Student ID","Land Ownership Record","Birth Certificate","Ration Card",
+      "Domicile Certificate","Mobile Number Proof","College Admission Letter",
+      "Ex-Serviceman Certificate","Sowing Certificate","Vending Certificate",
+      "MCP Card","Business Plan"
+    ];
+
+    const DOC_ICONS = {
+      "Aadhaar Card":"🪪","PAN Card":"💳","Income Certificate":"📃","Caste Certificate":"📜",
+      "Residence Proof":"🏠","Bank Passbook":"🏦","Passport Photo":"📸","Disability Certificate":"♿",
+      "Student ID":"🎓","Land Ownership Record":"🌾","Birth Certificate":"👶","Ration Card":"🗂️",
+      "Domicile Certificate":"📋","Mobile Number Proof":"📱","College Admission Letter":"🎓",
+      "Ex-Serviceman Certificate":"🎖️","Sowing Certificate":"🌱","Vending Certificate":"🛒",
+      "MCP Card":"🤰","Business Plan":"💼"
+    };
+
+    let userDocs = [];
+    let activeFilter = "all";
+    let selectedFile = null; // the actual File object from the picker
+
+    // ---- Convenient DOM getters ----
+    const elDocType   = () => document.getElementById("upload-doc-type");
+    const elFileInput = () => document.getElementById("upload-file-input");
+    const elChooseBtn = () => document.getElementById("choose-file-btn");
+    const elUploadBtn = () => document.getElementById("upload-btn");
+    const elFileInfo  = () => document.getElementById("file-selected-info");
+    const elFileName  = () => document.getElementById("file-selected-name");
+
+    // ===================== INIT =====================
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireAuth()) return;
+      await loadDocuments();
+
+      // Populate type dropdown
+      const sel = elDocType();
+      DOCUMENT_TYPES.forEach(dt => {
+        const o = document.createElement("option");
+        o.value = dt;
+        o.textContent = `${DOC_ICONS[dt] || '📄'} ${dt}`;
+        sel.appendChild(o);
+      });
+
+      // ---- Step 1: Type selection → enable Choose File ----
+      sel.addEventListener("change", () => {
+        elChooseBtn().disabled = !sel.value;
+        clearFileSelection();   // reset file if type changed
+        updateUploadBtnState();
+      });
+
+      // ---- Step 2: Choose File → open native file picker ----
+      elChooseBtn().addEventListener("click", () => {
+        elFileInput().click();
+      });
+
+      // ---- Step 3: File picked → show name, enable Upload ----
+      elFileInput().addEventListener("change", (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          selectedFile = e.target.files[0];
+          elFileName().textContent = selectedFile.name;
+          elFileInfo().style.display = "block";
+        } else {
+          clearFileSelection();
+        }
+        updateUploadBtnState();
+      });
+
+      // Clear file button (×)
+      document.getElementById("file-clear-btn").addEventListener("click", () => {
+        clearFileSelection();
+        updateUploadBtnState();
+      });
+
+      // ---- Step 4: Upload → validate + store ----
+      elUploadBtn().addEventListener("click", handleUpload);
+
+      // ---- Drag-and-drop on upload panel ----
+      const panel = document.getElementById("upload-panel");
+      panel.addEventListener("dragover", (e) => { e.preventDefault(); panel.classList.add("drag-over"); });
+      panel.addEventListener("dragleave", ()  => { panel.classList.remove("drag-over"); });
+      panel.addEventListener("drop", (e) => {
+        e.preventDefault();
+        panel.classList.remove("drag-over");
+        if (!elDocType().value) { showToast("Select a document type first.", "error"); return; }
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          selectedFile = e.dataTransfer.files[0];
+          elFileName().textContent = selectedFile.name;
+          elFileInfo().style.display = "block";
+          updateUploadBtnState();
+        }
+      });
+
+      // ---- Filters ----
+      document.querySelectorAll("#doc-filters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#doc-filters .filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderDocs();
+        });
+      });
+    });
+
+    // ===================== HELPERS =====================
+    function clearFileSelection() {
+      selectedFile = null;
+      elFileInput().value = "";          // reset native input so same file can be re-selected
+      elFileInfo().style.display = "none";
+      elFileName().textContent = "No file selected";
+    }
+
+    function updateUploadBtnState() {
+      // Upload enabled ONLY when both type AND file are selected
+      elUploadBtn().disabled = !(elDocType().value && selectedFile);
+    }
+
+    function resetUploadPanel() {
+      elDocType().value = "";
+      elChooseBtn().disabled = true;
+      clearFileSelection();
+      updateUploadBtnState();
+    }
+
+    // ===================== LOAD DOCUMENTS =====================
+    async function loadDocuments() {
+      const token = getToken();
+      if (!token || token === "guest-token") {
+        userDocs = JSON.parse(localStorage.getItem("sahyog_docs") || "[]");
+        renderDocs();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/documents`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          userDocs = data.data;
+          // Sync to localStorage for other pages (apply, scheme-details)
+          localStorage.setItem("sahyog_docs", JSON.stringify(userDocs));
+        }
+      } catch (err) {
+        console.warn("[docs] API unavailable, using localStorage");
+        userDocs = JSON.parse(localStorage.getItem("sahyog_docs") || "[]");
+      }
+      renderDocs();
+    }
+
+    // ===================== HANDLE UPLOAD =====================
+    async function handleUpload() {
+      const docType = elDocType().value;
+      if (!docType)       { showToast("Please select a document type.", "error"); return; }
+      if (!selectedFile)  { showToast("Please choose a file first.", "error"); return; }
+
+      const fileName = selectedFile.name;
+
+      // ---- Duplicate check ----
+      const existingDoc = userDocs.find(d => d.documentType === docType);
+      if (existingDoc) {
+        const replace = confirm(
+          `"${docType}" is already uploaded as "${existingDoc.fileName}".\n\nReplace it with "${fileName}"?`
+        );
+        if (!replace) return;
+      }
+
+      // ---- Loading state on button ----
+      const btn = elUploadBtn();
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 0.8s linear infinite"><circle cx="12" cy="12" r="10"/></svg> Uploading...`;
+
+      const token = getToken();
+
+      // Try backend API first
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/documents`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ documentType: docType, fileName })
+          });
+          const data = await res.json();
+          btn.innerHTML = originalHTML;
+          if (data.success) {
+            showToast(`✅ ${docType} uploaded successfully!`, "success");
+            await loadDocuments();
+            resetUploadPanel();
+            return;
+          } else {
+            showToast(data.message, "error");
+            btn.disabled = false;
+            return;
+          }
+        } catch (err) { /* fall through to localStorage */ }
+      }
+
+      // ---- localStorage fallback ----
+      if (existingDoc) {
+        existingDoc.fileName = fileName;
+        existingDoc.uploadedAt = new Date().toISOString();
+        existingDoc.status = "uploaded";
+      } else {
+        userDocs.push({
+          id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          userId: "local",
+          documentType: docType,
+          fileName,
+          uploadedAt: new Date().toISOString(),
+          status: "uploaded"
+        });
+      }
+      localStorage.setItem("sahyog_docs", JSON.stringify(userDocs));
+      btn.innerHTML = originalHTML;
+      showToast(`✅ ${docType} uploaded successfully!`, "success");
+      resetUploadPanel();
+      renderDocs();
+    }
+
+    // ===================== HANDLE DELETE =====================
+    async function handleDelete(docId) {
+      if (!confirm("Delete this document? This cannot be undone.")) return;
+      const token = getToken();
+
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/documents/${docId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(data.message, "success");
+            await loadDocuments();
+            return;
+          }
+        } catch (err) { /* fall through */ }
+      }
+
+      userDocs = userDocs.filter(d => d.id !== docId);
+      localStorage.setItem("sahyog_docs", JSON.stringify(userDocs));
+      showToast("Document deleted.", "success");
+      renderDocs();
+    }
+
+    // ===================== RENDER DOCUMENT CARDS =====================
+    function renderDocs() {
+      const grid = document.getElementById("docs-grid");
+
+      // Build full list: uploaded + not-yet-uploaded
+      let fullList = DOCUMENT_TYPES.map(dt => {
+        const doc = userDocs.find(d => d.documentType === dt);
+        return doc ? { ...doc, _uploaded: true } : {
+          id: null, documentType: dt, fileName: null, uploadedAt: null,
+          status: "missing", _uploaded: false
+        };
+      });
+
+      // Apply filter
+      if (activeFilter === "uploaded") fullList = fullList.filter(d =>  d._uploaded);
+      if (activeFilter === "missing")  fullList = fullList.filter(d => !d._uploaded);
+
+      // Update counters
+      const totalUp = userDocs.length;
+      document.getElementById("counter-total").textContent    = DOCUMENT_TYPES.length;
+      document.getElementById("counter-uploaded").textContent  = totalUp;
+      document.getElementById("counter-missing").textContent   = DOCUMENT_TYPES.length - totalUp;
+
+      if (fullList.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>No documents found</h3><p>Try changing the filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = fullList.map((doc, i) => `
+        <div class="doc-card" style="animation-delay:${i * 0.04}s">
+          <div class="doc-card-header">
+            <div class="doc-type-icon ${doc._uploaded ? 'uploaded' : 'missing'}">${DOC_ICONS[doc.documentType] || '📄'}</div>
+            <div class="doc-card-info">
+              <h4>${doc.documentType}</h4>
+              <p>${doc._uploaded ? doc.fileName : 'Not uploaded yet'}</p>
+            </div>
+          </div>
+          <div class="doc-card-meta">
+            <span class="doc-status-tag ${doc._uploaded ? 'uploaded' : 'missing'}">
+              ${doc._uploaded ? '✅ Uploaded' : '❌ Missing'}
+            </span>
+            ${doc._uploaded ? `
+              <div class="doc-card-actions">
+                <span style="font-size:0.72rem;color:var(--text-muted)">${new Date(doc.uploadedAt).toLocaleDateString("en-IN")}</span>
+                <button class="doc-delete-btn" onclick="quickUpload('${doc.documentType}')" title="Replace document" style="color:var(--primary);border-color:var(--primary-100)">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+                <button class="doc-delete-btn" onclick="handleDelete('${doc.id}')" title="Delete document">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            ` : `
+              <button class="btn btn-primary btn-sm" onclick="quickUpload('${doc.documentType}')" style="font-size:0.75rem;padding:0.3rem 0.6rem">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload
+              </button>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ===================== QUICK UPLOAD (card buttons) =====================
+    function quickUpload(docType) {
+      // Pre-select type, scroll to panel, open native file picker
+      elDocType().value = docType;
+      elChooseBtn().disabled = false;
+      clearFileSelection();
+      updateUploadBtnState();
+      document.getElementById("upload-panel").scrollIntoView({ behavior: "smooth" });
+      // Open file picker after scroll animation
+      setTimeout(() => elFileInput().click(), 400);
+    }
+  </script>
+</body>
+</html>

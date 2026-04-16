@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Applications – Sahyog</title>
+  <meta name="description" content="Track your government scheme applications and their statuses."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="beneficiary.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Application Tracker</span>
+      <h1>My Applications</h1>
+      <p>Track the status of all your scheme applications in one place</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+
+      <!-- Stats -->
+      <div class="dash-stats" id="app-stats">
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#eff6ff;color:#2563eb">📋</div><div class="dash-stat-info"><h3 id="stat-total-apps">—</h3><p>Total Applications</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#ecfdf5;color:#059669">✅</div><div class="dash-stat-info"><h3 id="stat-submitted">—</h3><p>Submitted</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#fefce8;color:#ca8a04">⏳</div><div class="dash-stat-info"><h3 id="stat-review">—</h3><p>Under Review</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#fff7ed;color:#ea580c">📄</div><div class="dash-stat-info"><h3 id="stat-pending">—</h3><p>Docs Pending</p></div></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="scheme-filters" id="app-filters" style="margin-bottom:var(--space-xl)">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="submitted">Submitted</button>
+        <button class="filter-btn" data-filter="under_review">Under Review</button>
+        <button class="filter-btn" data-filter="approved">Approved</button>
+        <button class="filter-btn" data-filter="documents_pending">Docs Pending</button>
+        <button class="filter-btn" data-filter="rejected">Rejected</button>
+      </div>
+
+      <!-- Applications -->
+      <div class="app-cards-grid" id="app-cards-grid">
+        <div class="loading-state" style="grid-column:1/-1"><div class="loading-spinner"></div><p>Loading your applications...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let applications = [];
+    let activeFilter = "all";
+
+    const STATUS_MAP = {
+      draft: { label: "Draft", icon: "📝" },
+      submitted: { label: "Submitted", icon: "📨" },
+      under_review: { label: "Under Review", icon: "🔍" },
+      approved: { label: "Approved", icon: "✅" },
+      rejected: { label: "Rejected", icon: "❌" },
+      documents_pending: { label: "Docs Pending", icon: "📄" }
+    };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireAuth()) return;
+      await loadApplications();
+
+      // Filters
+      document.querySelectorAll("#app-filters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#app-filters .filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderApplications();
+        });
+      });
+    });
+
+    async function loadApplications() {
+      const token = getToken();
+
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/applications`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            applications = data.data;
+            renderApplications();
+            return;
+          }
+        } catch (err) { console.warn("[apps] API unavailable"); }
+      }
+
+      // Fallback
+      applications = JSON.parse(localStorage.getItem("sahyog_apps") || "[]");
+      renderApplications();
+    }
+
+    async function handleWithdraw(appId) {
+      if (!confirm("Are you sure you want to withdraw this application?")) return;
+      const token = getToken();
+
+      if (token && token !== "guest-token") {
+        try {
+          const res = await fetch(`${API_BASE}/applications/${appId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(data.message, "success");
+            await loadApplications();
+            return;
+          }
+        } catch (err) { /* fall through */ }
+      }
+
+      applications = applications.filter(a => a.id !== appId);
+      localStorage.setItem("sahyog_apps", JSON.stringify(applications));
+      showToast("Application withdrawn.", "success");
+      renderApplications();
+    }
+
+    function renderApplications() {
+      const grid = document.getElementById("app-cards-grid");
+      let filtered = applications;
+      if (activeFilter !== "all") filtered = applications.filter(a => a.status === activeFilter);
+
+      // Stats
+      document.getElementById("stat-total-apps").textContent = applications.length;
+      document.getElementById("stat-submitted").textContent = applications.filter(a => a.status === "submitted").length;
+      document.getElementById("stat-review").textContent = applications.filter(a => a.status === "under_review").length;
+      document.getElementById("stat-pending").textContent = applications.filter(a => a.status === "documents_pending").length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            <h3>${activeFilter === "all" ? "No Applications Yet" : "No Applications in this Status"}</h3>
+            <p>${activeFilter === "all" ? "Start by browsing eligible schemes and clicking Apply." : "Try a different filter."}</p>
+            ${activeFilter === "all" ? '<a href="schemes.html" class="btn btn-primary">Browse Schemes</a>' : ''}
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((app, i) => {
+        const st = STATUS_MAP[app.status] || STATUS_MAP.submitted;
+        const date = new Date(app.submittedAt).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" });
+        const hasMissing = app.missingDocuments && app.missingDocuments.length > 0;
+        const score = app.readinessScore || 0;
+
+        return `
+          <div class="app-card" style="animation-delay:${i * 0.05}s">
+            <div class="app-card-header">
+              <div class="app-card-scheme">
+                <div class="app-card-scheme-icon card-icon ${app.schemeCategory || ''}">${app.schemeIcon || '📋'}</div>
+                <div>
+                  <h4>${app.schemeName}</h4>
+                  <p>ID: ${app.id}</p>
+                </div>
+              </div>
+              <span class="app-status-badge ${app.status}">${st.icon} ${st.label}</span>
+            </div>
+            <div class="app-card-body">
+              <div class="app-card-row"><span class="label">Submitted</span><span class="value">${date}</span></div>
+              <div class="app-card-row"><span class="label">Readiness</span><span class="value">${score}%</span></div>
+              <div class="app-card-row"><span class="label">Documents</span><span class="value">${app.attachedDocuments ? app.attachedDocuments.length : 0} attached</span></div>
+              ${hasMissing ? `
+                <div class="app-card-docs-alert">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Missing: ${app.missingDocuments.slice(0, 2).join(", ")}${app.missingDocuments.length > 2 ? ` +${app.missingDocuments.length - 2} more` : ''}
+                </div>
+              ` : ''}
+            </div>
+            <div class="app-card-footer">
+              ${hasMissing ? `<a href="documents.html" class="btn btn-outline btn-sm" style="font-size:0.75rem">Upload Documents</a>` : ''}
+              <a href="scheme-details.html?id=${app.schemeId}" class="btn btn-ghost btn-sm" style="font-size:0.75rem">View Scheme</a>
+              <button class="btn btn-ghost btn-sm" style="font-size:0.75rem;color:var(--error)" onclick="handleWithdraw('${app.id}')">Withdraw</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+  </script>
+</body>
+</html>

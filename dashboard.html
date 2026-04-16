@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – Sahyog</title>
+  <meta name="description" content="Your personalized Sahyog dashboard with scheme recommendations and quick access tools."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="beneficiary.css"/>
+</head>
+<body>
+  <div class="page-section" style="padding-top:100px">
+    <div class="container">
+      <!-- Welcome Banner -->
+      <div class="dash-welcome">
+        <div class="dash-welcome-text">
+          <h2 id="welcome-name">Welcome back!</h2>
+          <p id="welcome-meta">Explore your personalized government scheme recommendations</p>
+        </div>
+        <div class="dash-welcome-actions">
+          <a href="eligibility.html" class="btn btn-sm">Check Eligibility</a>
+          <a href="schemes.html" class="btn btn-sm">Browse Schemes</a>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="dash-stats">
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#eef2ff;color:#4f46e5">📋</div><div class="dash-stat-info"><h3 id="stat-total">—</h3><p>Total Schemes Available</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#ecfdf5;color:#059669">✅</div><div class="dash-stat-info"><h3>8</h3><p>Categories Covered</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#fef3c7;color:#ca8a04">🎯</div><div class="dash-stat-info"><h3 id="stat-eligible">—</h3><p>Potentially Eligible</p></div></div>
+        <div class="dash-stat-card"><div class="dash-stat-icon" style="background:#fdf2f8;color:#db2777">📑</div><div class="dash-stat-info"><h3 id="stat-missed">—</h3><p>Worth Exploring</p></div></div>
+      </div>
+
+      <!-- Quick Navigation -->
+      <div class="dash-section">
+        <div class="dash-section-header"><h3>⚡ Quick Access</h3></div>
+        <div class="dash-nav-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+          <a href="eligibility.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#eef2ff;color:#4f46e5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div><h4>Eligibility Checker</h4><p>Find matching schemes</p></div></a>
+          <a href="schemes.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#ecfdf5;color:#059669"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><h4>All Schemes</h4><p>Browse & search schemes</p></div></a>
+          <a href="documents.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#f0f9ff;color:#0284c7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div><div><h4>My Documents</h4><p>Upload & manage docs</p></div></a>
+          <a href="applications.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#fefce8;color:#ca8a04"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9z"/></svg></div><div><h4>My Applications</h4><p>Track application status</p></div></a>
+          <a href="compare.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#faf5ff;color:#9333ea"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><h4>Compare Schemes</h4><p>Side-by-side comparison</p></div></a>
+          <a href="contact.html" class="dash-nav-card"><div class="dash-nav-icon" style="background:#fdf2f8;color:#db2777"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><h4>Help & FAQ</h4><p>Get support</p></div></a>
+        </div>
+      </div>
+
+      <!-- Recommended Schemes Preview -->
+      <div class="dash-section">
+        <div class="dash-section-header"><h3>⭐ Recommended for You</h3><a href="eligibility.html" class="btn btn-outline btn-sm">Check Full Eligibility</a></div>
+        <div class="schemes-grid" id="dash-recommended"><div class="loading-state"><div class="loading-spinner"></div><p>Loading recommendations...</p></div></div>
+      </div>
+
+      <!-- Missed Opportunities -->
+      <div class="dash-section">
+        <div class="dash-section-header"><h3>⚠️ Worth Exploring</h3></div>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:var(--space-lg)">These popular schemes may be relevant. Complete the <a href="eligibility.html" style="color:var(--primary);font-weight:600">eligibility check</a> to get personalized scores.</p>
+        <div class="schemes-grid" id="dash-missed"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireAuth()) return;
+
+      const session = getSession();
+      document.getElementById("welcome-name").textContent = `Welcome, ${session ? session.fullName : 'User'}! 👋`;
+
+      if (session && session.isGuest) {
+        document.getElementById("welcome-meta").textContent = "You're browsing as a guest. Register for a personalized experience.";
+      }
+
+      // Validate token with backend (async, non-blocking)
+      if (session && !session.isGuest) {
+        fetchCurrentUser().then(user => {
+          if (user) {
+            document.getElementById("welcome-name").textContent = `Welcome, ${user.fullName}! 👋`;
+          }
+        });
+      }
+
+      // Load schemes from API
+      await loadSchemes();
+
+      // Show a preview of schemes based on session occupation
+      let preview = SCHEMES;
+      if (session && session.occupation) {
+        const occ = session.occupation;
+        preview = SCHEMES.filter(s =>
+          s.eligibility.occupation === "all" ||
+          (Array.isArray(s.eligibility.occupation) && s.eligibility.occupation.includes(occ))
+        );
+        if (preview.length === 0) preview = SCHEMES;
+      }
+
+      // Recommended top 4
+      renderSchemeCards("#dash-recommended", preview.slice(0, 4));
+
+      // Worth exploring: other 3
+      const missed = SCHEMES.filter(s => !preview.slice(0,4).find(p => p.id === s.id)).slice(0, 3);
+      renderSchemeCards("#dash-missed", missed, { isMissed: true });
+
+      // Stats
+      document.getElementById("stat-total").textContent = SCHEMES.length;
+      document.getElementById("stat-eligible").textContent = preview.length;
+      document.getElementById("stat-missed").textContent = missed.length;
+    });
+  </script>
+</body>
+</html>

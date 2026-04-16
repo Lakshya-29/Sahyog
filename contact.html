@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact & Help – Sahyog</title>
+  <meta name="description" content="Get help with Sahyog, read FAQs, or contact our support team."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Help & Support</span>
+      <h1>Contact Us</h1>
+      <p>Have questions? Browse our FAQ or reach out through the support form</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+      <!-- Help Cards -->
+      <div class="about-grid" style="margin-bottom:var(--space-3xl)">
+        <div class="about-card">
+          <div class="card-icon" style="background:#eef2ff;color:#4f46e5">📋</div>
+          <h3>Eligibility Help</h3>
+          <p>Not sure which schemes apply to you? Use our <a href="eligibility.html" style="color:var(--primary);font-weight:600">Eligibility Checker</a> to get personalized recommendations based on your profile in under 2 minutes.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#ecfdf5;color:#059669">📊</div>
+          <h3>Compare Schemes</h3>
+          <p>Confused between multiple schemes? Use the <a href="compare.html" style="color:var(--primary);font-weight:600">Compare Tool</a> to view side-by-side differences in benefits, eligibility, and required documents.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon" style="background:#fff7ed;color:#ea580c">🔧</div>
+          <h3>Technical Issues</h3>
+          <p>Experiencing problems with the website? Try clearing your browser cache and reloading. Sahyog works best on the latest versions of Chrome, Firefox, or Edge.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="section-header" style="margin-bottom:var(--space-2xl)">
+        <span class="section-tag">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to common questions about Sahyog</p>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">What is Sahyog?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">Sahyog is an intelligent government scheme finder that helps Indian citizens discover, evaluate, and prepare for government welfare schemes based on their personal eligibility. It uses a custom scoring algorithm to match your profile with available schemes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is this an official government website?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">No. Sahyog is a prototype application built for educational and portfolio demonstration purposes. It is not affiliated with any government agency. For official scheme information, please visit the respective government portals like india.gov.in or myscheme.gov.in.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How does the eligibility scoring work?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">Our scoring engine evaluates your profile against each scheme using 6 weighted criteria: income (25%), age (20%), gender (15%), social category (15%), occupation (15%), and area of residence (10%). The final score (0–100%) indicates how well your profile matches a scheme's requirements.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">Absolutely. Sahyog is a fully client-side application — all your data stays in your browser's localStorage. No data is sent to any server. When you clear your browser data, all information is erased.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What does "Missed Opportunities" mean?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">The "Missed Opportunities" section highlights schemes with a 60%+ match score that you might not be aware of. These are schemes where you have strong eligibility but might have overlooked — it's a nudge to make sure you don't miss any benefits you're entitled to.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I compare schemes?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">Yes! Visit the <a href="compare.html" style="color:var(--primary)">Compare page</a> to select up to 3 schemes and view a detailed side-by-side comparison across criteria like benefits, eligibility, required documents, and target beneficiary groups.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I use the Document Readiness Checker?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">On any scheme detail page, you'll find an interactive document checklist. Click on each document to toggle between "Available" and "Missing". A progress bar shows your overall readiness percentage, helping you prepare before applying.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does the search support typos?<span class="faq-toggle">+</span></button>
+          <div class="faq-answer">Yes! Sahyog uses a custom fuzzy search powered by the Levenshtein distance algorithm. It supports typo tolerance, partial matching, abbreviation matching, and keyword aliases (e.g., searching "ghar" will match PM Awas Yojana for housing).</div>
+        </div>
+      </div>
+
+      <!-- Contact Form + Info -->
+      <div style="margin-top:var(--space-3xl)">
+        <div class="section-header"><h2>Get in Touch</h2><p>Send us a message and we'll get back to you</p></div>
+
+        <div class="contact-grid">
+          <div class="contact-form-card">
+            <h3>📬 Support Form</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-group" style="margin-bottom:var(--space-md)">
+                <label for="c-name" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem">Your Name</label>
+                <input type="text" id="c-name" placeholder="Enter your name" style="width:100%;padding:0.7rem 0.9rem;border:2px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem;outline:none" required/>
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-md)">
+                <label for="c-email" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem">Email</label>
+                <input type="email" id="c-email" placeholder="you@example.com" style="width:100%;padding:0.7rem 0.9rem;border:2px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem;outline:none" required/>
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-md)">
+                <label for="c-subject" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem">Subject</label>
+                <select id="c-subject" style="width:100%;padding:0.7rem 0.9rem;border:2px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem;outline:none;appearance:none;background:var(--bg-primary);cursor:pointer">
+                  <option value="">Select a topic</option>
+                  <option>General Inquiry</option>
+                  <option>Scheme Information</option>
+                  <option>Technical Issue</option>
+                  <option>Feedback / Suggestion</option>
+                  <option>Partnership</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-lg)">
+                <label for="c-message" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem">Message</label>
+                <textarea id="c-message" rows="5" placeholder="Tell us how we can help..." style="width:100%;padding:0.7rem 0.9rem;border:2px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem;outline:none;resize:vertical;font-family:var(--font-body)"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:#eef2ff;color:#4f46e5">📧</div>
+              <div><h4>Email Support</h4><p>support@Sahyog.demo.in</p></div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:#ecfdf5;color:#059669">📞</div>
+              <div><h4>Helpline</h4><p>1800-XXX-XXXX (Toll Free)</p></div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:#fff7ed;color:#ea580c">🕐</div>
+              <div><h4>Working Hours</h4><p>Monday – Saturday, 9 AM – 6 PM IST</p></div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:#fdf2f8;color:#db2777">📍</div>
+              <div><h4>Location</h4><p>New Delhi, India (Virtual Office)</p></div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:#fefce8;color:#ca8a04">🌐</div>
+              <div><h4>Official Portals</h4><p><a href="https://www.india.gov.in" target="_blank" style="color:var(--primary)">india.gov.in</a> • <a href="https://www.myscheme.gov.in" target="_blank" style="color:var(--primary)">myscheme.gov.in</a></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // FAQ toggles
+      document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const wasOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(fi => fi.classList.remove("open"));
+          if (!wasOpen) item.classList.add("open");
+        });
+      });
+
+      // Contact form
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("c-name").value.trim();
+        const email = document.getElementById("c-email").value.trim();
+        if (!name || !email) {
+          showToast("Please fill in your name and email", "error");
+          return;
+        }
+        showToast("Message sent successfully! We'll get back to you soon.", "success");
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>

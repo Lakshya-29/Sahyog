@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check Eligibility – Sahyog</title>
+  <meta name="description" content="Find government schemes you're eligible for based on your profile."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+  <!-- Form Section -->
+  <div class="page-hero" id="form-section">
+    <div class="container">
+      <span class="section-tag">Eligibility Check</span>
+      <h1>Find Your Matching Schemes</h1>
+      <p>Fill in your details below and our backend engine will calculate your eligibility score</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl);background:var(--bg-secondary)" id="eligibility-form-section">
+    <div class="container">
+      <form class="eligibility-form" id="eligibility-form" novalidate style="max-width:800px;margin:0 auto;background:var(--bg-primary);border-radius:var(--radius-xl);padding:var(--space-2xl);box-shadow:var(--shadow-lg);border:1px solid var(--border-light)">
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg) var(--space-xl)">
+          <div class="form-group-header" style="grid-column:1/-1;display:flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-weight:700;color:var(--primary)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Personal Details
+          </div>
+          <div class="form-group"><label for="form-name">Full Name <span class="req">*</span></label><input type="text" id="form-name" placeholder="Enter your full name" required/><span class="form-error" id="error-name"></span></div>
+          <div class="form-group"><label for="form-age">Age <span class="req">*</span></label><input type="number" id="form-age" placeholder="e.g., 28" min="1" max="120" required/><span class="form-error" id="error-age"></span></div>
+          <div class="form-group"><label for="form-gender">Gender <span class="req">*</span></label><select id="form-gender" required><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><span class="form-error" id="error-gender"></span></div>
+          <div class="form-group"><label for="form-category">Category <span class="req">*</span></label><select id="form-category" required><option value="">Select</option><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option></select><span class="form-error" id="error-category"></span></div>
+
+          <div class="form-group-header" style="grid-column:1/-1;display:flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-weight:700;color:var(--primary);border-top:1px solid var(--border-light);padding-top:var(--space-md);margin-top:var(--space-sm)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Economic Details
+          </div>
+          <div class="form-group"><label for="form-income">Annual Income (₹) <span class="req">*</span></label><input type="number" id="form-income" placeholder="e.g., 250000" min="0" required/><span class="form-error" id="error-income"></span></div>
+          <div class="form-group"><label for="form-occupation">Occupation <span class="req">*</span></label><select id="form-occupation" required><option value="">Select</option><option value="student">Student</option><option value="farmer">Farmer</option><option value="self-employed">Self Employed</option><option value="salaried">Salaried</option><option value="business">Business Owner</option><option value="daily-wage">Daily Wage</option><option value="homemaker">Homemaker</option><option value="retired">Retired</option><option value="unemployed">Unemployed</option></select><span class="form-error" id="error-occupation"></span></div>
+          <div class="form-group"><label for="form-state">State <span class="req">*</span></label><select id="form-state" required><option value="">Select</option></select><span class="form-error" id="error-state"></span></div>
+
+          <div class="form-group-header" style="grid-column:1/-1;display:flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-weight:700;color:var(--primary);border-top:1px solid var(--border-light);padding-top:var(--space-md);margin-top:var(--space-sm)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            Additional Details
+          </div>
+          <div class="form-group"><label for="form-residence">Residence <span class="req">*</span></label><select id="form-residence" required><option value="">Select</option><option value="urban">Urban</option><option value="rural">Rural</option><option value="semi-urban">Semi-Urban</option></select><span class="form-error" id="error-residence"></span></div>
+          <div class="form-group"><label for="form-education">Education</label><select id="form-education"><option value="">Select</option><option value="below-10th">Below 10th</option><option value="10th-pass">10th Pass</option><option value="12th-pass">12th Pass</option><option value="graduate">Graduate</option><option value="post-graduate">Post Graduate</option><option value="diploma">Diploma / ITI</option></select></div>
+          <div class="form-group"><label for="form-disability">Disability</label><select id="form-disability"><option value="no">No</option><option value="yes">Yes</option></select></div>
+          <div class="form-group"><label for="form-marital">Marital Status</label><select id="form-marital"><option value="">Select</option><option value="single">Single</option><option value="married">Married</option><option value="widowed">Widowed</option><option value="divorced">Divorced</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-2xl);padding-top:var(--space-xl);border-top:1px solid var(--border-light)">
+          <button type="reset" class="btn btn-outline" id="form-reset-btn">Reset</button>
+          <button type="submit" class="btn btn-primary btn-lg" id="eligibility-submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+            Find Matching Schemes
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Results Section (hidden initially) -->
+  <section class="page-section" id="results-section" style="display:none">
+    <div class="container">
+      <div class="profile-summary" id="profile-summary">
+        <div class="profile-info">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div><h3 id="profile-name">User</h3><p id="profile-meta">Profile Summary</p></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span style="font-size:0.85rem;opacity:0.8">Life Stage:</span>
+          <span class="lifestage-badge" id="lifestage-badge">—</span>
+        </div>
+      </div>
+
+      <div class="dashboard-tabs" id="result-tabs">
+        <button class="dash-tab active" data-tab="recommended">⭐ Recommended <span class="tab-count" id="count-rec">0</span></button>
+        <button class="dash-tab" data-tab="missed">⚠️ Missed Opportunities <span class="tab-count" id="count-miss">0</span></button>
+        <button class="dash-tab" data-tab="all">📋 All Schemes <span class="tab-count" id="count-all">0</span></button>
+      </div>
+
+      <div class="loading-state" id="loading-state" style="display:none"><div class="loading-spinner"></div><p>Analyzing your profile via Sahyog API...</p></div>
+      <div class="results-grid" id="results-grid"></div>
+
+      <div style="text-align:center;margin-top:var(--space-2xl)">
+        <button class="btn btn-ghost" id="back-to-form-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Update Eligibility Details
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Populate states
+      const stateEl = document.getElementById("form-state");
+      STATES.forEach(s => { const o = document.createElement("option"); o.value = s.toLowerCase().replace(/\s+/g,"-"); o.textContent = s; stateEl.appendChild(o); });
+
+      // Pre-fill from session
+      const session = getSession();
+      if (session && session.fullName && !session.isGuest) {
+        document.getElementById("form-name").value = session.fullName;
+        if (session.occupation) document.getElementById("form-occupation").value = session.occupation;
+        if (session.state) document.getElementById("form-state").value = session.state;
+      }
+
+      // Ensure schemes are loaded for client-side fallback
+      await loadSchemes();
+
+      let dashData;
+
+      document.getElementById("eligibility-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearFormErrors(e.target);
+
+        // Validate
+        const required = ["form-name","form-age","form-gender","form-category","form-income","form-occupation","form-state","form-residence"];
+        let valid = true;
+        required.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el.value || el.value.trim() === "") { showFieldError(id, "This field is required"); valid = false; }
+        });
+        if (!valid) return;
+
+        const profile = {
+          name: document.getElementById("form-name").value.trim(),
+          age: parseInt(document.getElementById("form-age").value),
+          gender: document.getElementById("form-gender").value,
+          category: document.getElementById("form-category").value,
+          income: parseInt(document.getElementById("form-income").value),
+          occupation: document.getElementById("form-occupation").value,
+          state: document.getElementById("form-state").value,
+          residence: document.getElementById("form-residence").value,
+        };
+
+        // Switch views
+        document.getElementById("eligibility-form-section").style.display = "none";
+        document.getElementById("form-section").style.display = "none";
+        document.getElementById("results-section").style.display = "block";
+        document.getElementById("loading-state").style.display = "block";
+        document.getElementById("results-grid").innerHTML = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Disable submit
+        const btn = document.getElementById("eligibility-submit-btn");
+        btn.disabled = true;
+
+        // Try backend API first
+        const apiResult = await fetchEligibilityResults(profile);
+
+        document.getElementById("loading-state").style.display = "none";
+        btn.disabled = false;
+
+        if (apiResult && apiResult.success) {
+          // ---- API SUCCESS ----
+          dashData = {
+            recommended: apiResult.results.recommended,
+            missed: apiResult.results.missed,
+            all: apiResult.results.all,
+          };
+          const lifeStage = apiResult.lifeStage;
+
+          document.getElementById("profile-avatar").textContent = profile.name.charAt(0).toUpperCase();
+          document.getElementById("profile-name").textContent = profile.name;
+          document.getElementById("profile-meta").textContent = `${profile.age} yrs • ${capitalize(profile.gender)} • ${profile.category.toUpperCase()} • ₹${profile.income.toLocaleString("en-IN")}/yr`;
+          document.getElementById("lifestage-badge").textContent = lifeStage;
+
+          document.getElementById("count-rec").textContent = apiResult.results.counts.recommended;
+          document.getElementById("count-miss").textContent = apiResult.results.counts.missed;
+          document.getElementById("count-all").textContent = apiResult.results.counts.all;
+
+          showTab("recommended");
+        } else {
+          // ---- FALLBACK: client-side scoring ----
+          dashData = processEligibility(profile);
+          const lifeStage = determineLifeStage(profile);
+
+          document.getElementById("profile-avatar").textContent = profile.name.charAt(0).toUpperCase();
+          document.getElementById("profile-name").textContent = profile.name;
+          document.getElementById("profile-meta").textContent = `${profile.age} yrs • ${capitalize(profile.gender)} • ${profile.category.toUpperCase()} • ₹${profile.income.toLocaleString("en-IN")}/yr`;
+          document.getElementById("lifestage-badge").textContent = lifeStage;
+
+          document.getElementById("count-rec").textContent = dashData.recommended.length;
+          document.getElementById("count-miss").textContent = dashData.missed.length;
+          document.getElementById("count-all").textContent = dashData.all.length;
+
+          showTab("recommended");
+        }
+      });
+
+      function showTab(tab) {
+        if (!dashData) return;
+        const map = { recommended: { data: dashData.recommended, missed: false }, missed: { data: dashData.missed, missed: true }, all: { data: dashData.all, missed: false } };
+        const cfg = map[tab] || map.recommended;
+        renderSchemeCards("#results-grid", cfg.data, { showScore: true, isMissed: cfg.missed });
+      }
+
+      document.querySelectorAll("#result-tabs .dash-tab").forEach(t => {
+        t.addEventListener("click", () => {
+          document.querySelectorAll("#result-tabs .dash-tab").forEach(b => b.classList.remove("active"));
+          t.classList.add("active");
+          showTab(t.dataset.tab);
+        });
+      });
+
+      document.getElementById("back-to-form-btn").addEventListener("click", () => {
+        document.getElementById("results-section").style.display = "none";
+        document.getElementById("eligibility-form-section").style.display = "block";
+        document.getElementById("form-section").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("form-reset-btn").addEventListener("click", () => {
+        clearFormErrors(document.getElementById("eligibility-form"));
+      });
+    });
+  </script>
+</body>
+</html>

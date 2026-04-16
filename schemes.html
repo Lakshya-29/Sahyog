@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Schemes – Sahyog</title>
+  <meta name="description" content="Browse, search, and filter all government welfare schemes available on Sahyog."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Browse Schemes</span>
+      <h1>Government Welfare Schemes</h1>
+      <p>Search and filter through all available schemes to find what you need</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+      <div class="schemes-toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="scheme-search" placeholder="Search schemes... (e.g., housing, farmer, pension, ghar yojna)"/>
+        </div>
+      </div>
+
+      <div class="scheme-filters" id="scheme-filters" style="margin-bottom:var(--space-xl)">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="housing">🏠 Housing</button>
+        <button class="filter-btn" data-filter="health">🏥 Health</button>
+        <button class="filter-btn" data-filter="education">🎓 Education</button>
+        <button class="filter-btn" data-filter="agriculture">🌾 Agriculture</button>
+        <button class="filter-btn" data-filter="finance">💰 Finance</button>
+        <button class="filter-btn" data-filter="women">👩 Women</button>
+        <button class="filter-btn" data-filter="pension">🧓 Pension</button>
+        <button class="filter-btn" data-filter="energy">🔥 Energy</button>
+        <button class="filter-btn" data-filter="employment">💼 Employment</button>
+        <button class="filter-btn" data-filter="insurance">🛡️ Insurance</button>
+      </div>
+
+      <div style="margin-bottom:var(--space-xl)">
+        <p style="font-size:0.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:var(--space-sm)">Filter by Life Stage:</p>
+        <div class="scheme-filters" id="lifestage-filters">
+          <button class="filter-btn" data-ls="student">🎓 Student</button>
+          <button class="filter-btn" data-ls="farmer">🌾 Farmer</button>
+          <button class="filter-btn" data-ls="women">👩 Women</button>
+          <button class="filter-btn" data-ls="senior">🧓 Senior</button>
+          <button class="filter-btn" data-ls="bpl">📉 BPL</button>
+          <button class="filter-btn" data-ls="sc-st">📋 SC/ST</button>
+          <button class="filter-btn" data-ls="rural">🏡 Rural</button>
+        </div>
+      </div>
+
+      <p id="results-count" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:var(--space-lg)">Loading schemes...</p>
+      <div class="schemes-grid" id="all-schemes-grid"><div class="loading-state"><div class="loading-spinner"></div><p>Fetching schemes from API...</p></div></div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Load schemes from API
+      await loadSchemes();
+
+      let activeCategory = "all";
+      let activeLifestage = null;
+      let searchQuery = "";
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("cat")) activeCategory = params.get("cat");
+
+      function applyFilters() {
+        let filtered = SCHEMES;
+        if (activeCategory !== "all") filtered = filtered.filter(s => s.category === activeCategory || s.tags.includes(activeCategory));
+        if (activeLifestage) filtered = filtered.filter(s => s.tags.includes(activeLifestage));
+        if (searchQuery.length >= 2) { const results = fuzzySearch(searchQuery, filtered); filtered = results.map(r => r.scheme); }
+        document.getElementById("results-count").textContent = `Showing ${filtered.length} scheme${filtered.length !== 1 ? 's' : ''}`;
+        renderSchemeCards("#all-schemes-grid", filtered);
+      }
+
+      document.querySelectorAll("#scheme-filters .filter-btn").forEach(btn => {
+        if (btn.dataset.filter === activeCategory) btn.classList.add("active");
+        else if (activeCategory !== "all") btn.classList.remove("active");
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#scheme-filters .filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("#lifestage-filters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("active")) { btn.classList.remove("active"); activeLifestage = null; }
+          else { document.querySelectorAll("#lifestage-filters .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeLifestage = btn.dataset.ls; }
+          applyFilters();
+        });
+      });
+
+      document.getElementById("scheme-search").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); applyFilters(); });
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "APP-MO0MPSD7-1C0F",
+    "userId": "u_mo0kqmuw_9f90e8f3",
+    "schemeId": 1,
+    "schemeName": "Pradhan Mantri Awas Yojana (PMAY)",
+    "schemeIcon": "🏠",
+    "schemeCategory": "housing",
+    "applicant": {
+      "fullName": "Lakshya Kumar",
+      "mobile": "9876543210",
+      "email": "lakshya@test.com",
+      "address": "123 Main Street, Jaipur",
+      "state": "rajasthan",
+      "category": "general",
+      "bankAccount": "12345678901234"
+    },
+    "attachedDocuments": [
+      "Aadhaar Card",
+      "Income Certificate"
+    ],
+    "missingDocuments": [
+      "Address Proof",
+      "Bank Account Details",
+      "Property Document (if applicable)",
+      "Photograph"
+    ],
+    "readinessScore": 33,
+    "status": "documents_pending",
+    "submittedAt": "2026-04-15T22:35:40.891Z",
+    "updatedAt": "2026-04-15T22:35:40.891Z",
+    "notes": "4 document(s) pending upload."
+  }
+]

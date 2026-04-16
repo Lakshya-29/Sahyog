@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compare Schemes – Sahyog</title>
+  <meta name="description" content="Compare government welfare schemes side by side to find the best fit."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-tag">Compare</span>
+      <h1>Compare Schemes Side by Side</h1>
+      <p>Select up to 3 schemes to compare their benefits, eligibility, and requirements</p>
+    </div>
+  </div>
+
+  <section class="page-section" style="padding-top:var(--space-2xl)">
+    <div class="container">
+      <div class="compare-selectors" id="compare-selectors">
+        <div class="compare-select-card" id="sel-1"><label for="compare-s1">Scheme 1</label><select id="compare-s1"><option value="">Loading...</option></select></div>
+        <div class="compare-select-card" id="sel-2"><label for="compare-s2">Scheme 2</label><select id="compare-s2"><option value="">Loading...</option></select></div>
+        <div class="compare-select-card" id="sel-3"><label for="compare-s3">Scheme 3 (optional)</label><select id="compare-s3"><option value="">Loading...</option></select></div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:var(--space-2xl)">
+        <button class="btn btn-primary btn-lg" id="compare-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Compare Now
+        </button>
+      </div>
+
+      <div id="compare-result">
+        <div class="compare-empty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <h3>Select Schemes to Compare</h3>
+          <p>Choose at least 2 schemes from the dropdowns above, then click "Compare Now".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadSchemes();
+
+      const selects = [document.getElementById("compare-s1"), document.getElementById("compare-s2"), document.getElementById("compare-s3")];
+
+      // Populate selectors
+      selects.forEach(sel => {
+        sel.innerHTML = '<option value="">Select a scheme</option>';
+        SCHEMES.forEach(s => { const o = document.createElement("option"); o.value = s.id; o.textContent = `${s.icon} ${s.name}`; sel.appendChild(o); });
+      });
+
+      // Pre-select from URL
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("s1")) selects[0].value = params.get("s1");
+      if (params.get("s2")) selects[1].value = params.get("s2");
+
+      selects.forEach((sel, i) => {
+        sel.addEventListener("change", () => { document.getElementById(`sel-${i+1}`).classList.toggle("selected", !!sel.value); });
+        if (sel.value) document.getElementById(`sel-${i+1}`).classList.add("selected");
+      });
+
+      document.getElementById("compare-btn").addEventListener("click", () => {
+        const ids = selects.map(s => parseInt(s.value)).filter(Boolean);
+        const unique = [...new Set(ids)];
+        if (unique.length < 2) { showToast("Please select at least 2 different schemes", "error"); return; }
+        const schemes = unique.map(id => getSchemeById(id)).filter(Boolean);
+        renderComparison(schemes);
+      });
+
+      function renderComparison(schemes) {
+        const rows = [
+          { label: "Category", fn: s => `${CATEGORIES[s.category]?.emoji || ''} ${capitalize(s.category)}` },
+          { label: "Target Group", fn: s => s.tags.map(capitalize).join(", ") },
+          { label: "Age Range", fn: s => `${s.eligibility.ageMin} – ${s.eligibility.ageMax} years` },
+          { label: "Max Income", fn: s => s.eligibility.incomeMax >= 99999999 ? 'No limit' : `₹${s.eligibility.incomeMax.toLocaleString('en-IN')}/yr` },
+          { label: "Gender", fn: s => s.eligibility.gender === 'all' ? 'All' : capitalize(s.eligibility.gender) },
+          { label: "Categories", fn: s => s.eligibility.category.map(c => c.toUpperCase()).join(', ') },
+          { label: "Occupation", fn: s => s.eligibility.occupation === 'all' ? 'All' : (Array.isArray(s.eligibility.occupation) ? s.eligibility.occupation.map(capitalize).join(', ') : capitalize(s.eligibility.occupation)) },
+          { label: "Residence", fn: s => s.eligibility.residence.map(capitalize).join(', ') },
+          { label: "Key Benefits", fn: s => `<ul style="margin:0;padding:0;list-style:disc inside">${s.benefits.slice(0,3).map(b => `<li style="font-size:0.82rem;margin-bottom:0.25rem">${b}</li>`).join('')}</ul>` },
+          { label: "Documents", fn: s => s.requiredDocuments.slice(0,4).join(', ') + (s.requiredDocuments.length > 4 ? ` +${s.requiredDocuments.length - 4} more` : '') },
+          { label: "Details", fn: s => `<a href="scheme-details.html?id=${s.id}" style="color:var(--primary);font-weight:600">View Full Details →</a>` }
+        ];
+
+        document.getElementById("compare-result").innerHTML = `
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead><tr><th>Criteria</th>${schemes.map(s => `<th>${s.icon} ${s.name}</th>`).join('')}</tr></thead>
+              <tbody>${rows.map(r => `<tr><td>${r.label}</td>${schemes.map(s => `<td>${r.fn(s)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>`;
+        document.getElementById("compare-result").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (params.get("s1") && params.get("s2")) document.getElementById("compare-btn").click();
+    });
+  </script>
+</body>
+</html>
